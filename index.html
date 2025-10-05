@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Efrén De Jesús Álvarez Zapata-Ficha 2977140">
+  <title>Infografía Heurística — Viajando</title>
+  <style>
+    :root{
+      --bg:#f9f9f9; --text:#222;
+      --blue:#4a90e2; /* accesibilidad */
+      --green:#4caf50; /* usabilidad */
+      --orange:#ff9800; /* escalabilidad */
+      --metal:#7f8c8d; /* aspectos técnicos */
+      --purple:#8e44ad; /* estrategias */
+      --cyan:#00bcd4; /* formulario */
+      --red:#e74c3c; /* resultados */
+      --panel-w:250px;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:Inter, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      margin:0;line-height:1.5;
+      transition:background .4s,color .4s}
+    header{position:sticky;
+      top:0;z-index:1100;
+      background:var(--blue);
+      color:#fff;padding:12px 14px;
+      display:flex;align-items:center;
+      gap:14px}
+    header h1{font-size:16px;
+      margin:0;flex:1}
+
+    /* Navegación de escritorio */
+    nav.top{
+      display:flex;
+      gap:6px;
+      background:transparent;
+      padding:6px;
+      border-radius:6px}
+    nav.top a{
+      color:#fff;
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:6px;
+      font-size:13px}
+    nav.top a:hover{
+      background:rgba(255,255,255,0.06)}
+
+    /* Leyenda (escritorio) */
+    .leyenda{
+      display:flex;
+      gap:14px;
+      align-items:center}
+    .leyenda .item{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      font-weight:600;
+      font-size:13px}
+    .swatch{
+      width:14px;
+      height:14px;
+      border-radius:3px;
+      display:inline-block}
+
+    /* Botones en el encabezado para dispositivos móviles */
+    .burger{
+      display:none;
+      background:transparent;
+      border:0;
+      color:#fff;
+      font-size:22px;
+      cursor:pointer}
+    .dark-btn, .print-btn{
+      display:inline-block;
+      background:transparent;
+      border:0;
+      color:#fff;
+      cursor:pointer;
+      padding:6px}
+
+    /* Contenido principal */
+    main{
+      max-width:98em;
+      margin:18px auto;
+      padding:0 14px}
+    section{
+      background:#fff;
+      border-radius:10px;
+      padding:18px;
+      margin-bottom:14px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+      opacity:0;
+      transform:translateY(20px);
+      transition:opacity .8s ease,transform .8s ease}
+    section.visible{
+      opacity:1;
+      transform:none}
+
+    /* Estilos base para la tabla en pantallas grandes */
+.table-container {
+  width: 100%;
+}
+
+/* Media Query para pantallas con un ancho máximo de 570px */
+@media screen and (max-width: 570px) {
+  .table-container {
+    overflow-x: auto; /* Añade desplazamiento horizontal si la tabla desborda */
+  }
+}
+    
+    h2{
+      margin-top:0;
+      color:var(--blue)}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:12px}
+    th,td{
+      border:1px solid #e6e6e6;
+      padding:10px;
+      text-align:center}
+    th{
+      background:#f1f7fb}
+
+    /* Bars */
+    .bar-container{
+      display:flex;
+      gap:18px;
+      justify-content:center;
+      margin-top:18px}
+    .bar{
+      width:80px;
+      background:#eee;
+      border-radius:6px;
+      overflow:hidden}
+    .bar span{
+      display:block;
+      height:0;
+      color:#fff;
+      text-align:center;
+      padding-top:6px;
+      font-weight:700;
+      transition:height 1.6s cubic-bezier(.2,.9,.2,1)}
+    .bar.acc span{
+      background:var(--blue)}
+    .bar.usab span{
+      background:var(--green)}
+    .bar.esc span{
+      background:var(--orange)}
+
+    /* Bloques de aspectos */
+    .aspectos p{margin:8px 0}
+
+    /* Controles de pie de página */
+    .controls{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      margin:18px 0}
+    button.control{
+      padding:10px 14px;
+      border-radius:8px;
+      border:0;
+      background:var(--blue);
+      color:#fff;
+      cursor:pointer}
+
+    /* Específico para móviles: hamburguesa + panel deslizable */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.45);
+      display:none;
+      z-index:1200}
+    .panel{
+      position:fixed;
+      top:0;
+      left:0;
+      height:100vh;
+      width:var(--panel-w);
+      background:#fff;
+      transform:translateX(-110%);
+      box-shadow:0 8px 30px rgba(2,6,23,0.3);
+      z-index:1300;
+      border-radius:0 8px 8px 0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:24px;
+      gap:18px}
+    .panel.open{
+      transform:translateX(0);
+      transition:transform .36s cubic-bezier(.2,.9,.2,1)}
+    .overlay.show{
+      display:block}
+    .panel .close{
+      align-self:flex-end;
+      background:transparent;
+      border:0;
+      font-size:20px;
+      cursor:pointer}
+    .menu-grid{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:center;
+      margin-top:8%;
+      width:100%}
+    .menu-item{
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      padding:12px 6px;
+      border-radius:8px;
+      cursor:pointer}
+    .menu-item .icon{
+      font-size:28px}
+    .menu-item .label{
+      font-weight:700;
+      font-size:14px}
+    .menu-item:hover{
+      background:#f3f6fb}
+
+    /* Colores de borde activos por sección */
+    .menu-item.active{
+      position:relative}
+    .menu-item.active::before{
+      content:'';
+      position:absolute;
+      left:0;
+      top:0;
+      height:100%;
+      width:6px;
+      border-radius:0 4px 4px 0}
+    .menu-item[data-color='acc']::before{
+      background:var(--blue)}
+    .menu-item[data-color='usab']::before{
+      background:var(--green)}
+    .menu-item[data-color='esc']::before{
+      background:var(--orange)}
+    .menu-item[data-color='tech']::before{
+      background:var(--metal)}
+    .menu-item[data-color='estr']::before{
+      background:var(--purple)}
+    .menu-item[data-color='form']::before{
+      background:var(--cyan)}
+    .menu-item[data-color='res']::before{
+      background:var(--red)}
+
+    /* Escritorio: mostrar navegación superior, ocultar hamburguesa/panel */
+    @media (min-width: 769px){
+      .burger{display:none}
+      nav.top{display:flex}
+      .panel{display:none}
+      .overlay{display:none}
+    }
+
+    /* Móvil: mostrar hamburguesa, ocultar navegación superior */
+    @media (max-width:768px){
+      nav.top{display:none}
+      .burger{display:inline-block}
+      .leyenda{display:none}
+      header{padding:10px}
+    }
+
+    /* Hacer que la tabla sea desplazable en pantallas pequeñas */
+    @media (max-width:520px){
+      .bar{width:60%}
+      .panel{width:260px}
+    }
+
+    /* Ajustes del modo oscuro */
+    body.dark{
+      background:#121212;
+      color:#e6e6e6}
+    body.dark section{
+      background:#1f1f1f}
+    body.dark table th{
+      background:#111}
+    body.dark .panel{
+      background:#111;
+      color:#fff}
+    body.dark .panel .menu-item:hover{
+      background:#222}
+  </style>
+
+</head>
+<body>
+  <header>
+    <button class="burger" id="btnBurger" aria-label="Abrir menú">☰</button>
+    <h1> Evidencia GA8-220501102-AA1-EV02. Infografía de resultados de pruebas de usuario y de
+herramientas de CRM.</h1>
+    <nav class="top">
+      <a href="#principios">Principios</a>
+      <a href="#formulario">Formulario</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#aspectos-tecnicos">Técnicos</a>
+      <a href="#aspectos-estrategicos">Estrategia</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center;margin-left:12px">
+      <button class="dark-btn" id="darkToggle" title="Modo oscuro">🌙</button>
+      <button class="print-btn" onclick="window.print()" title="Exportar a PDF">📄</button>
+    </div>
+  </header>
+
+  <!-- Panel superpuesto y deslizable (móvil) -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="panel" id="panel" aria-hidden="true">
+    <button class="close" id="closePanel" aria-label="Cerrar menú">✖</button>
+    <nav class="menu-grid" role="menu">
+      <div class="menu-item" role="menuitem" data-target="#principios" data-color="acc">
+        <div class="icon">♿</div>
+        <div class="label">Accesibilidad</div>
+      </div>
+      <div class="menu-item" role="menuitem" data-target="#principios" data-color="usab">
+        <div class="icon">🎨</div>
+        <div class="label">Usabilidad</div>
+      </div>
+      <div class="menu-item" role="menuitem" data-target="#principios" data-color="esc">
+        <div class="icon">📱</div>
+        <div class="label">Escalabilidad</div>
+      </div>
+      <div class="menu-item" role="menuitem" data-target="#aspectos-tecnicos" data-color="tech">
+        <div class="icon">⚙️</div>
+        <div class="label">Técnicos</div>
+      </div>
+      <div class="menu-item" role="menuitem" data-target="#aspectos-estrategicos" data-color="estr">
+        <div class="icon">🚀</div>
+        <div class="label">Estrategia</div>
+      </div>
+      <div class="menu-item" role="menuitem" data-target="#formulario" data-color="form">
+        <div class="icon">📊</div>
+        <div class="label">Formulario</div>
+      </div>
+      <div class="menu-item" role="menuitem" data-target="#resultados" data-color="res">
+        <div class="icon">📈</div>
+        <div class="label">Resultados</div>
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="principios">
+      <h2>Principios evaluados 🏁</h2>
+      <p><strong>Accesibilidad (♿)</strong> — ¿El contraste de colores cumple con los estándares de legibilidad?</p>
+      <p><strong>Usabilidad (🎨)</strong> — ¿Los elementos mantienen consistencia visual en todo el producto?</p>
+      <p><strong>Escalabilidad (📱)</strong> — ¿El producto se adapta a distintas resoluciones y dispositivos?</p>
+    </section>
+
+    <section id="formulario">
+      <h2>Formulario de Inspección 📊</h2>
+      <div class="table-container">
+      <table>
+        <thead>
+        <tr><th>Principio</th>
+        <th>Pregunta</th>
+        <th>Severidad (0-4)</th>
+        <th>Frecuencia (0-4)</th>
+        <th>Prioridad %</th></tr>
+        </thead>
+
+        <tbody>
+          <tr><td>Accesibilidad</td>
+        <td>¿El contraste de colores cumple?</td>
+        <td>0</td>
+        <td>1</td>
+        <td>Baja</td></tr>
+
+        <tr><td>Usabilidad</td>
+        <td>¿Consistencia visual?</td>
+        <td>0</td><td>1</td><td>Baja</td></tr>
+
+        <tr><td>Escalabilidad</td>
+        <td>¿Adaptación a dispositivos?</td>
+        <td>0</td>
+        <td>1</td>
+        <td>Baja</td></tr>
+        </tbody>
+      </table>
+      </div>
+      
+    </section>
+
+    <section id="resultados">
+      <h2>Resultados Gráficos 📈</h2>
+      <div class="bar-container">
+        <div class="bar acc"><span data-height="25%">25%</span></div>
+        <div class="bar usab"><span data-height="25%">25%</span></div>
+        <div class="bar esc"><span data-height="25%">25%</span></div>
+      </div>
+    </section>
+
+    <section id="aspectos-tecnicos" class="aspectos">
+      <h2>Aspectos Técnicos ⚙️</h2>
+      <p><strong>Objetivo de la prueba:</strong> Evaluar accesibilidad, usabilidad y escalabilidad del producto multimedia.</p>
+      <p><strong>Participantes:</strong> 9 evaluadores con perfiles variados.</p>
+      <p><strong>Método e instrumentos:</strong> Inspección heurística con formulario integrado en el producto multimedia.</p>
+      <p><strong>Tareas:</strong> Registro, navegación, pruebas de diseño responsivo.</p>
+      <p><strong>Ejecución:</strong> Pruebas de experiencia de usuario remoto.</p>
+      <p><strong>Análisis:</strong> Contraste insuficiente.</p>
+      <p><strong>Mejoras:</strong> Paleta accesible y sistema de estilos.</p>
+    </section>
+
+    <section id="aspectos-estrategicos" class="aspectos">
+      <h2>Aspectos Estratégicos CRM 🚀</h2>
+      <p><strong>Objetivo:</strong> Mejorar la experiencia del cliente en el sitio web, utilizando los resultados de la evaluación heurística como base para implementar mejoras personalizadas, comunicación efectiva y un seguimiento continuo del impacto.</p>
+      <p><strong>Segmentación y Perfiles de Usuario</strong><br>Usuarios con necesidades de accesibilidad (baja visión, daltonismo).</p>
+      <P><strong>Mejoras Técnicas Integradas al CRM</strong><br>Problema Detectado: Contraste insuficiente.<br>Solución Propuesta: Paleta accesible.<br>Función CRM Relacionada: Encuestas automáticas post-cambio.</P>
+      <p><strong>Automatización de Feedback y Soporte</strong><br>Implementar formularios embebidos post-interacción que midan.</p>
+      <p><strong>Educación y Comunicación Proactiva</strong><br>Notificar a los usuarios sobre las mejoras realizadas.<br>Crear tutoriales interactivos y accesibles sobre el uso del sitio.</p>
+      <p><strong>Medición y Seguimiento</strong><br>KPIs clave a monitorear desde el CRM (indicador clave de desempeño):<br>Tasa de rebote móvil antes/después del rediseño, porcentaje de usuarios que completan el registro, puntuación de accesibilidad en herramientas automáticas (WAVE, Lighthouse) y satisfacción del cliente (CSAT, NPS).</p>
+      <p><strong>Beneficios Esperados</strong><br>Mayor retención de usuarios.<br>Reducción en reclamos por problemas visuales o de navegación.<br>Experiencia adaptada a cada usuario.<br>Feedback continuo para iteración y mejora constante.</p>
+    </section>
+
+  </main>
+
+  <div class="controls">
+    <button class="control" onclick="window.print()">Exportar a PDF</button>
+    <button class="control" id="toggleDark">🌙 Modo oscuro</button>
+  </div>
+
+  <script>
+    // Controles del panel deslizable
+    const btnBurger = document.getElementById('btnBurger');
+    const overlay = document.getElementById('overlay');
+    const panel = document.getElementById('panel');
+    const closePanel = document.getElementById('closePanel');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    function openPanel(){
+      overlay.classList.add('show');
+      panel.classList.add('open');
+      panel.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePanelFn(){
+      overlay.classList.remove('show');
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
+    btnBurger.addEventListener('click', openPanel);
+    closePanel.addEventListener('click', closePanelFn);
+    overlay.addEventListener('click', closePanelFn);
+
+    // Clic en el elemento del menú: navegar y establecer activo
+    menuItems.forEach(item => {
+      item.addEventListener('click', () => {
+        // establecer estilo activo
+        menuItems.forEach(i=>i.classList.remove('active'));
+        item.classList.add('active');
+        // determinar la sección
+        const target = document.querySelector(item.dataset.target);
+        if(target){
+          target.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+        // cerrar panel en el móvil
+        closePanelFn();
+      });
+    });
+
+    // modo oscuro
+    document.getElementById('darkToggle').addEventListener('click', ()=>document.body.classList.toggle('dark'));
+    // controls button
+    document.getElementById('toggleDark').addEventListener('click', ()=>document.body.classList.toggle('dark'));
+
+    // animar barras al cargar
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.bar span').forEach(el=>{
+        const h = el.getAttribute('data-height') || el.style.height || '50%';
+        setTimeout(()=> el.style.height = h, 250);
+      });
+      // revelar secciones a través del observador
+      const obs = new IntersectionObserver((entries)=>{entries.forEach(en=>{if(en.isIntersecting) en.target.classList.add('visible')})},{threshold:0.12});
+      document.querySelectorAll('section').forEach(s=>obs.observe(s));
+    });
+
+    // establecer el menú activo inicial (opcional)
+    // Busque el hash actual y marque el elemento de menú correspondiente
+    function setActiveFromHash(){
+      const hash = location.hash || '#principios';
+      menuItems.forEach(i=>{
+        const t = i.dataset.target || '';
+        i.classList.toggle('active', t===hash);
+      });
+    }
+    window.addEventListener('hashchange', setActiveFromHash);
+    setActiveFromHash();
+  </script>
+</body>
+</html>
